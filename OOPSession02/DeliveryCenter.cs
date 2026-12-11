@@ -30,7 +30,7 @@ internal class DeliveryCenter
             {
                 return shipments[index];
             }
-            return default;
+            return default!;
         }
         set
         {
@@ -52,7 +52,7 @@ internal class DeliveryCenter
                     return shipment;
                 }
             }
-            return default;
+            return default!;
         }
     }
 

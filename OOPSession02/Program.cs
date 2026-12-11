@@ -37,33 +37,49 @@
             string inputName = Console.ReadLine() ?? string.Empty;
             DeliveryCenter center = new DeliveryCenter(inputName);
             Console.WriteLine($"Delivery center created: {center.CenterName}");
-            // 3. Create one StandardShipment
-            StandardShipment standardShipment = new StandardShipment("STD-101",
-            "Books and Stationery",
-            2.5,
-            40m,
-            new DeliveryAddress("Cairo", "Tahrir Street", 12));
-            // 4. Create one ExpressShipment
+            // 3,6. Create one StandardShipment
+            Console.WriteLine("\n=== Enter Standard Shipment Data ===");
+            var stdShipment = Helper.ReadBaseShipmentData();
+            StandardShipment standardShipment = new StandardShipment(
+                stdShipment.trackingCode,
+                stdShipment.description,
+                stdShipment.weight,
+                stdShipment.deliveryFee,
+                stdShipment.destination);
+            // 4,6. Create one ExpressShipment
+            Console.WriteLine("\n=== Enter Express Shipment Data ===");
+            var expData = Helper.ReadBaseShipmentData();
+            Console.Write("Extra Fee: ");
+            decimal extraFee = decimal.TryParse(Console.ReadLine(), out decimal parsedExtraFee) ? parsedExtraFee : 0m;
+
             ExpressShipment expressShipment = new ExpressShipment(
-                "EXP-202",
-                "Laptop Charger",
-                1.2,
-                60m,
-                new DeliveryAddress("Alexandria", "Fouad Street", 8),
-                25m);
+                expData.trackingCode,
+                expData.description,
+                expData.weight,
+                expData.deliveryFee,
+                expData.destination,
+                extraFee);
 
-            // 5. Create one InternationalShipment
+            // 5,6. Create one InternationalShipment
+            Console.WriteLine("\n=== Enter International Shipment Data ===");
+            Console.Write("Destination Country: ");
+            string destinationCountry = Console.ReadLine() ?? string.Empty;
+
+            Console.Write("Customs Fee: ");
+            decimal customsFee = decimal.TryParse(Console.ReadLine(), out decimal parsedCustomsFee) ? parsedCustomsFee : 0m;
+
+            var intlData = Helper.ReadBaseShipmentData();
+
             InternationalShipment internationalShipment = new InternationalShipment(
-                "United Arab Emirates",
-                75m,
-                "INT-303",
-                "Electronics Sample",
-                3.0,
-                150m,
-                new DeliveryAddress("Dubai", "Sheikh Zayed Road", 45));
+                destinationCountry,
+                customsFee,
+                intlData.trackingCode,
+                intlData.description,
+                intlData.weight,
+                intlData.deliveryFee,
+                intlData.destination);
 
-            // 6. Read all shipment data from the user.
-            Console.WriteLine("Enter shipment details:");
+            
 
 
         }
