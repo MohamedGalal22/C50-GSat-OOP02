@@ -19,6 +19,17 @@
             //Additionally, classes can be null, which provides more flexibility in handling scenarios where an object might not exist.  
 
             #endregion
+
+            #region Question 2
+            //a) Which class is the parent class?
+            //Answer: Shipment is the parent class.
+            //b) Which class is the child class?
+            //Answer : ExpressShipment is the child class.
+            //c) What members are inherited by ExpressShipment?
+            //Answer : TrackingCode.
+            //d) Why is inheritance better than duplicating the same code in multiple classes?
+            //Answer : Inheritance promotes code reusability and maintainability,allowing for a cleaner and more organized codebase.
+            #endregion
         }
     }
 }
