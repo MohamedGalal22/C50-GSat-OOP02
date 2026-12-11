@@ -62,6 +62,10 @@
                 150m,
                 new DeliveryAddress("Dubai", "Sheikh Zayed Road", 45));
 
+            // 6. Read all shipment data from the user.
+            Console.WriteLine("Enter shipment details:");
+
+
         }
     }
 }
