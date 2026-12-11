@@ -110,6 +110,10 @@
             Console.WriteLine(removed
                 ? $"Shipment '{removeCode}' removed successfully."
                 : $"Shipment '{removeCode}' not found or could not be removed.");
+
+            // 11. Print the remaining shipments
+            Console.WriteLine("\n=== Remaining Shipments ===");
+            center.PrintAllShipments();
         }
     }
 }
