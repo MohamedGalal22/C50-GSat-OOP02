@@ -45,14 +45,19 @@ internal class DeliveryCenter
     {
         get
         {
+            if (shipments == null || string.IsNullOrWhiteSpace(trackingCode))
+            {
+                return null!;
+            }
+
             foreach (var shipment in shipments)
             {
-                if (shipment.TrackingCode == trackingCode)
+                if (shipment != null && shipment.TrackingCode == trackingCode)
                 {
                     return shipment;
                 }
             }
-            return default!;
+            return null!;
         }
     }
 
@@ -84,7 +89,9 @@ internal class DeliveryCenter
 
         for (int i = 0; i < shipments.Length; i++)
         {
-            if (!string.IsNullOrWhiteSpace(shipments[i].TrackingCode))
+            if (shipments[i] != null && !string.IsNullOrWhiteSpace(shipments[i].TrackingCode) && string.Equals(
+                shipments[i].TrackingCode.Trim(),trackingCode.Trim(),StringComparison.OrdinalIgnoreCase
+                ))
             {
                 shipments[i] = null!;
                 return true;
@@ -109,7 +116,7 @@ internal class DeliveryCenter
         {
             if (shipments[i] != null)
             {
-                Console.WriteLine($"[Ship [{i}]");
+                Console.WriteLine($"[Ship [{i + 1}] ]");
                 shipments[i].PrintShipment();
                 hasAnyShipment = true;
             }
