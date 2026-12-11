@@ -62,10 +62,11 @@ internal class DeliveryCenter
         {
             return false;
         }
+        shipments ??= new Shipment[20];
 
         for (int i = 0; i < shipments.Length; i++)
         {
-            if (!string.IsNullOrWhiteSpace(shipments[i].TrackingCode))
+            if (shipments[i] == null)
             {
                 shipments[i] = shipment;
                 return true;
