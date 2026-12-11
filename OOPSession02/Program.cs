@@ -32,6 +32,35 @@
             #endregion
 
             //5. In Main
+            // 1,2. Create a DeliveryCenter.
+            Console.Write("Enter Delivery Center Name: ");
+            string inputName = Console.ReadLine() ?? string.Empty;
+            DeliveryCenter center = new DeliveryCenter(inputName);
+            Console.WriteLine($"Delivery center created: {center.CenterName}");
+            // 3. Create one StandardShipment
+            StandardShipment standardShipment = new StandardShipment("STD-101",
+            "Books and Stationery",
+            2.5,
+            40m,
+            new DeliveryAddress("Cairo", "Tahrir Street", 12));
+            // 4. Create one ExpressShipment
+            ExpressShipment expressShipment = new ExpressShipment(
+                "EXP-202",
+                "Laptop Charger",
+                1.2,
+                60m,
+                new DeliveryAddress("Alexandria", "Fouad Street", 8),
+                25m);
+
+            // 5. Create one InternationalShipment
+            InternationalShipment internationalShipment = new InternationalShipment(
+                "United Arab Emirates",
+                75m,
+                "INT-303",
+                "Electronics Sample",
+                3.0,
+                150m,
+                new DeliveryAddress("Dubai", "Sheikh Zayed Road", 45));
 
         }
     }
