@@ -102,6 +102,14 @@
                 Console.WriteLine("Shipment not found");
             }
 
+            // 10. Remove one shipment using its tracking code
+            Console.Write("\nEnter a tracking code to remove: ");
+            string removeCode = Console.ReadLine() ?? string.Empty;
+
+            bool removed = center.RemoveShipment(removeCode);
+            Console.WriteLine(removed
+                ? $"Shipment '{removeCode}' removed successfully."
+                : $"Shipment '{removeCode}' not found or could not be removed.");
         }
     }
 }
