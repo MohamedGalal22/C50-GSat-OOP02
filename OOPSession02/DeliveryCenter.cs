@@ -74,9 +74,9 @@ internal class DeliveryCenter
         return false;
     }
 
-    public bool RemoveShipment(Shipment shipment)
+    public bool RemoveShipment(string trackingCode)
     {
-        if (shipments == null || string.IsNullOrWhiteSpace(shipment.TrackingCode))
+        if (shipments == null || string.IsNullOrWhiteSpace(trackingCode))
         {
             return false;
         }
