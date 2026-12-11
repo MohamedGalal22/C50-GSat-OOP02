@@ -30,6 +30,8 @@
             //d) Why is inheritance better than duplicating the same code in multiple classes?
             //Answer : Inheritance promotes code reusability and maintainability,allowing for a cleaner and more organized codebase.
             #endregion
+
+
         }
     }
 }
