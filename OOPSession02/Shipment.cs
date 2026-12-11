@@ -54,7 +54,7 @@ internal class Shipment
     }
     public DeliveryAddress Destination { get; set; }
 
-    public decimal EstimatedCost => DeliveryFee + ((decimal)Weight * 5M);
+    public virtual decimal EstimatedCost => DeliveryFee + ((decimal)Weight * 5M);
 
     public Shipment(string trackingCode)
     {
