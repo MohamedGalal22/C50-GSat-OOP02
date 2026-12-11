@@ -79,8 +79,28 @@
                 intlData.deliveryFee,
                 intlData.destination);
 
-            
 
+            // 7. Add all shipments to the DeliveryCenter
+            center.AddShipment(standardShipment);
+            center.AddShipment(expressShipment);
+            center.AddShipment(internationalShipment);
+
+            // 8. Print all shipments.
+            center.PrintAllShipments();
+
+            // 9.Search for a shipment using the existing tracking code indexer.
+            Console.Write("Enter Tracking Code to Search: ");
+            string searchTrackingCode = Console.ReadLine() ?? string.Empty;
+            Shipment foundShipment = center[searchTrackingCode];
+            if (foundShipment != null)
+            {
+                Console.WriteLine("\nShipment found:");
+                foundShipment.PrintShipment();
+            }
+            else
+            {
+                Console.WriteLine("Shipment not found");
+            }
 
         }
     }
