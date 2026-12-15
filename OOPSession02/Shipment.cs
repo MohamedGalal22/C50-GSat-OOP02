@@ -87,7 +87,7 @@ public class Shipment
         }
     }
 
-    public void PrintShipment()
+    public virtual void PrintShipment()
     {
         Console.WriteLine("----- Shipment Details -----");
         Console.WriteLine($"Tracking Code : {TrackingCode}");
@@ -98,5 +98,23 @@ public class Shipment
         Console.WriteLine($"Estimated Cost: {EstimatedCost:F2}");
         Console.WriteLine("----------------------------");
     }
+
+    public void UpdateWeight(double newWeight)
+    {
+        if (newWeight > 0)
+        {
+            Weight = newWeight;
+        }
+    }
+
+    public void UpdateWeight(double newWeight,double extraPackingWeight)
+    {
+        if(newWeight > 0 && extraPackingWeight >= 0)
+        {
+            Weight = newWeight + extraPackingWeight;
+        }
+    }
+   
+
 
 }
