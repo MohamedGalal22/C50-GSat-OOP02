@@ -3,14 +3,14 @@ namespace OOPSession02;
 
 public class Shipment
 {
-    private string trackingCode;
-    private string description;
+    private string trackingCode = default!;
+    private string description = default!;
     private double weight;
     private decimal deliveryFee;
 
     public string TrackingCode
     {
-        get => trackingCode;
+        get => trackingCode!;
         private set
         {
             if (!string.IsNullOrWhiteSpace(value))
@@ -21,7 +21,7 @@ public class Shipment
     }
     public string Description
     {
-        get => description;
+        get => description!;
         set
         {
             if (!string.IsNullOrWhiteSpace(value))
@@ -52,7 +52,7 @@ public class Shipment
             }
         }
     }
-    public DeliveryAddress Destination { get; set; }
+    public DeliveryAddress Destination { get; private set; }
 
     public virtual decimal EstimatedCost => DeliveryFee + ((decimal)Weight * 5M);
 
@@ -62,7 +62,8 @@ public class Shipment
         Description = "Unknown";
         Weight = 1;
         DeliveryFee = 50M;
-        Destination = new DeliveryAddress("New York", "5th Avenue", 123);
+        Destination = new DeliveryAddress("New York", "5th Avenue", 123); // Composition Relationship:
+                                                                          // Shipment Consists of DeliveryAddress
     }
 
     public Shipment(
@@ -70,9 +71,8 @@ public class Shipment
         string description,
         double weight,
         decimal deliveryFee,
-        DeliveryAddress destination)
+        DeliveryAddress destination) : this(trackingCode)
     {
-        TrackingCode = trackingCode;
         Description = description;
         Weight = weight;
         DeliveryFee = deliveryFee;

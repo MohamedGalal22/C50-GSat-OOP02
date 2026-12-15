@@ -5,6 +5,7 @@ public class DeliveryCenter
 {
     private Shipment[] shipments;
     private string centerName = default!;
+    public Driver? Driver { get; set; }  
     public string CenterName
     {
         get => centerName;
@@ -20,6 +21,11 @@ public class DeliveryCenter
     {
         shipments = new Shipment[20];
         CenterName = centerName;
+    }
+
+    public DeliveryCenter(string centerName, Driver driver) : this(centerName)
+    {
+        Driver = driver;   // Aggregation RelatinShip: DeliveryCenter has a Driver
     }
 
     public Shipment this[int index]
