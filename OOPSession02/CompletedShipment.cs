@@ -14,7 +14,6 @@
         public override void PrintShipment()
         {
             base.PrintShipment();
-            Console.WriteLine($"Estimated Cost: {EstimatedCost:C}");
         }
     }
     

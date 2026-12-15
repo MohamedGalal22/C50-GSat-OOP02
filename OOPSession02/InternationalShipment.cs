@@ -54,7 +54,7 @@ public class InternationalShipment : Shipment
 
     public virtual void GenerateCustomsReport()
     {
-
+        Console.WriteLine("Customs Report for International Shipment");
     }
 
 }
