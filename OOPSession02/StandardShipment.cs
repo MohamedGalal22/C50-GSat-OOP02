@@ -1,7 +1,7 @@
 ﻿
 namespace OOPSession02;
 
-internal class StandardShipment : Shipment
+public class StandardShipment : Shipment
 {
     public StandardShipment(
         string trackingCode,

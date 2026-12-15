@@ -1,7 +1,7 @@
 ﻿
 namespace OOPSession02;
 
-internal class ExpressShipment : Shipment
+public class ExpressShipment : Shipment
 {
     private decimal extraFee;
     public decimal ExtraFee {

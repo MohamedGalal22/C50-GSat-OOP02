@@ -1,7 +1,7 @@
 ﻿
 namespace OOPSession02;
 
-internal struct DeliveryAddress
+public struct DeliveryAddress
 {
     public string City { get; set; }
     public string Street { get; set; }

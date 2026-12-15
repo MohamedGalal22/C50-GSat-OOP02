@@ -2,7 +2,7 @@
 
 namespace OOPSession02;
 
-internal class InternationalShipment : Shipment
+public class InternationalShipment : Shipment
 {
     private string destinationCountry = default!;
     private decimal customsFee;

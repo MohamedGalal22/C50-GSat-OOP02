@@ -1,7 +1,7 @@
 ﻿
 namespace OOPSession02;
 
-internal class Shipment
+public class Shipment
 {
     private string trackingCode;
     private string description;

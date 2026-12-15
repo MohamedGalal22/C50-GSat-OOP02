@@ -1,7 +1,7 @@
 ﻿
 namespace OOPSession02;
 
-internal class DeliveryCenter
+public class DeliveryCenter
 {
     private Shipment[] shipments;
     private string centerName = default!;
