@@ -52,4 +52,9 @@ public class InternationalShipment : Shipment
         Console.WriteLine($"Estimated Cost: {EstimatedCost:C}");
     }
 
+    public virtual void GenerateCustomsReport()
+    {
+
+    }
+
 }
