@@ -26,4 +26,11 @@ public class ExpressShipment : Shipment
     {
         ExtraFee = extraFee;
     }
+
+    public override void PrintShipment()
+    {
+        base.PrintShipment();
+        Console.WriteLine($"Extra Fee: {ExtraFee:C}");
+        Console.WriteLine($"Estimated Cost: {EstimatedCost:C}");
+    }
 }
