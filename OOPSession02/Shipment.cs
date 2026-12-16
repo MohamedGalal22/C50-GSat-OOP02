@@ -56,6 +56,10 @@ public abstract class Shipment
 
     public virtual decimal EstimatedCost => DeliveryFee + ((decimal)Weight * 5M);
 
+    public abstract decimal EstimatedCostAbst { get; set; }
+
+    public abstract void PrintShipment();
+
     public Shipment(string trackingCode)
     {
         TrackingCode = trackingCode;
