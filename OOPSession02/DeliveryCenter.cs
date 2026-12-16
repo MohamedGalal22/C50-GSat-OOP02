@@ -144,4 +144,15 @@ public class DeliveryCenter
             }
         }
     }
+
+    public void PrintCalculateInsurance(params IInsurable[] shipments)
+    {
+        foreach (var shipment in shipments)
+        {
+            if (shipment is not null)
+            {
+                Console.WriteLine($"CalculateInsurance : {shipment.CalculateInsurance()}");
+            }
+        }
+    }
 }
