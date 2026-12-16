@@ -9,7 +9,7 @@
 
         public static void PrintInsurance(IInsurable shipment)
         {
-            Console.WriteLine($"Insurance Cost: {shipment.CalculateInsurance():F2}");
+            Console.WriteLine($"{shipment.GetType().Name} Insurance Cost : {shipment.CalculateInsurance():F2}");
         }
     }
 }
