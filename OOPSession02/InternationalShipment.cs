@@ -2,7 +2,7 @@
 
 namespace OOPSession02;
 
-public class InternationalShipment : Shipment , ITrackable
+public class InternationalShipment : Shipment , ITrackable , IInsurable
 {
     private string destinationCountry = default!;
     private decimal customsFee;
@@ -76,5 +76,10 @@ public class InternationalShipment : Shipment , ITrackable
     string ITrackable.GetTrackingStatus()
     {
         return $"International Shipment {TrackingCode} has been Delivered.";
+    }
+
+    decimal IInsurable.CalculateInsurance()
+    {
+        return EstimatedCostAbst * 0.12M;
     }
 }

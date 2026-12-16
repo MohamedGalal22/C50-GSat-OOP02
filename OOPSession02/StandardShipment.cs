@@ -1,7 +1,7 @@
 ﻿
 namespace OOPSession02;
 
-public class StandardShipment : Shipment , ITrackable
+public class StandardShipment : Shipment , ITrackable , IInsurable
 {
     public StandardShipment(
         string trackingCode,
@@ -24,6 +24,11 @@ public class StandardShipment : Shipment , ITrackable
         Console.WriteLine($"Destination   : {Destination.GetFullAddress()}");
         Console.WriteLine($"Estimated Cost Abstract: {EstimatedCostAbst:F2}");
         Console.WriteLine("-------------------------------");
+    }
+
+    decimal IInsurable.CalculateInsurance()
+    {
+        return EstimatedCostAbst * 0.05M;
     }
 
     string ITrackable.GetTrackingStatus()

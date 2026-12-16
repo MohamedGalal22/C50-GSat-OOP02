@@ -1,7 +1,7 @@
 ﻿
 namespace OOPSession02;
 
-public class ExpressShipment : Shipment , ITrackable
+public class ExpressShipment : Shipment , ITrackable , IInsurable
 {
     private decimal extraFee;
     public decimal ExtraFee {
@@ -45,5 +45,10 @@ public class ExpressShipment : Shipment , ITrackable
     string ITrackable.GetTrackingStatus()
     {
         return $"Express Shipment {TrackingCode} is Out for Delivery.";
+    }
+
+    decimal IInsurable.CalculateInsurance()
+    {
+        return EstimatedCostAbst * 0.08M;
     }
 }
