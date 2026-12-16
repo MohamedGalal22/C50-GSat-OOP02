@@ -1,7 +1,7 @@
 ﻿
 namespace OOPSession02;
 
-public class ExpressShipment : Shipment
+public class ExpressShipment : Shipment , ITrackable
 {
     private decimal extraFee;
     public decimal ExtraFee {
@@ -32,5 +32,10 @@ public class ExpressShipment : Shipment
     public override void PrintShipmentAbst()
     {
         throw new NotImplementedException();
+    }
+
+    string ITrackable.GetTrackingStatus()
+    {
+        return $"Express Shipment {TrackingCode} is Out for Delivery.";
     }
 }

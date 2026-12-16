@@ -18,4 +18,9 @@ public class StandardShipment : Shipment , ITrackable
     {
         throw new NotImplementedException();
     }
+
+    string ITrackable.GetTrackingStatus()
+    {
+        return $"Standard Shipment {TrackingCode} is Ready.";
+    }
 }
