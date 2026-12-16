@@ -100,6 +100,7 @@ public abstract class Shipment
         Console.WriteLine($"Delivery Fee  : {DeliveryFee:F2}");
         Console.WriteLine($"Destination   : {Destination.GetFullAddress()}");
         Console.WriteLine($"Estimated Cost: {EstimatedCost:F2}");
+        Console.WriteLine($"Estimated Cost Abst: {EstimatedCostAbst:F2}");
         Console.WriteLine("----------------------------");
     }
 

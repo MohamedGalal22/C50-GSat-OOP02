@@ -11,9 +11,17 @@
         {
         }
         public override decimal EstimatedCost => base.EstimatedCost;
+
+        public override decimal EstimatedCostAbst => throw new NotImplementedException();
+
         public override void PrintShipment()
         {
             base.PrintShipment();
+        }
+
+        public override void PrintShipmentAbst()
+        {
+            throw new NotImplementedException();
         }
     }
     
