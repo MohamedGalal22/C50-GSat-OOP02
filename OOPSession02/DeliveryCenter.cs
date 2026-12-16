@@ -133,4 +133,15 @@ public class DeliveryCenter
             Console.WriteLine("No shipments currently stored.");
         }
     }
+
+    public void PrintTrackingStatuses(params ITrackable[] shipments)
+    {
+        foreach (var shipment in shipments)
+        {
+            if (shipment is not null)
+            {
+                Console.WriteLine(shipment.GetTrackingStatus());
+            }
+        }
+    }
 }
