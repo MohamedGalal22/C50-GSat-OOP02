@@ -12,11 +12,18 @@ public class StandardShipment : Shipment , ITrackable
     {
     }
 
-    public override decimal EstimatedCostAbst { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+    public override decimal EstimatedCostAbst => DeliveryFee + ((decimal)Weight * 5M);
 
     public override void PrintShipmentAbst()
     {
-        throw new NotImplementedException();
+        Console.WriteLine("----- Standard Shipment -----");
+        Console.WriteLine($"Tracking Code : {TrackingCode}");
+        Console.WriteLine($"Description   : {Description}");
+        Console.WriteLine($"Weight        : {Weight} kg");
+        Console.WriteLine($"Delivery Fee  : {DeliveryFee:F2}");
+        Console.WriteLine($"Destination   : {Destination.GetFullAddress()}");
+        Console.WriteLine($"Estimated Cost Abstract: {EstimatedCostAbst:F2}");
+        Console.WriteLine("-------------------------------");
     }
 
     string ITrackable.GetTrackingStatus()

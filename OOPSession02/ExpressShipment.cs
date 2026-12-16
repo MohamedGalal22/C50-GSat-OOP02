@@ -16,7 +16,7 @@ public class ExpressShipment : Shipment , ITrackable
     }
     public override decimal EstimatedCost => DeliveryFee + ((decimal)Weight * 5m) + ExtraFee;
 
-    public override decimal EstimatedCostAbst { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+    public override decimal EstimatedCostAbst => DeliveryFee + ExtraFee + ((decimal)Weight * 10M);
 
     public ExpressShipment(
         string trackingCode,
@@ -31,7 +31,15 @@ public class ExpressShipment : Shipment , ITrackable
 
     public override void PrintShipmentAbst()
     {
-        throw new NotImplementedException();
+        Console.WriteLine("----- Express Shipment -----");
+        Console.WriteLine($"Tracking Code : {TrackingCode}");
+        Console.WriteLine($"Description   : {Description}");
+        Console.WriteLine($"Weight        : {Weight} kg");
+        Console.WriteLine($"Delivery Fee  : {DeliveryFee:F2}");
+        Console.WriteLine($"Express Fee   : {ExtraFee:F2}");
+        Console.WriteLine($"Destination   : {Destination.GetFullAddress()}");
+        Console.WriteLine($"Estimated Cost Abstract: {EstimatedCostAbst:F2}");
+        Console.WriteLine("----------------------------");
     }
 
     string ITrackable.GetTrackingStatus()

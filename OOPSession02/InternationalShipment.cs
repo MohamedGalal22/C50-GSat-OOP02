@@ -31,7 +31,7 @@ public class InternationalShipment : Shipment , ITrackable
 
     override public decimal EstimatedCost => DeliveryFee + ((decimal)Weight * 5M) + CustomsFee;
 
-    public override decimal EstimatedCostAbst { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+    public override decimal EstimatedCostAbst => DeliveryFee + CustomsFee + ((decimal)Weight * 15M);
 
     public InternationalShipment(
         string destinationCountry,
@@ -61,7 +61,16 @@ public class InternationalShipment : Shipment , ITrackable
 
     public override void PrintShipmentAbst()
     {
-        throw new NotImplementedException();
+        Console.WriteLine("----- International Shipment -----");
+        Console.WriteLine($"Tracking Code : {TrackingCode}");
+        Console.WriteLine($"Description   : {Description}");
+        Console.WriteLine($"Weight        : {Weight} kg");
+        Console.WriteLine($"Delivery Fee  : {DeliveryFee:F2}");
+        Console.WriteLine($"Customs Fee   : {CustomsFee:F2}");
+        Console.WriteLine($"Country       : {DestinationCountry}");
+        Console.WriteLine($"Destination   : {Destination.GetFullAddress()}");
+        Console.WriteLine($"Estimated Cost Abstract: {EstimatedCostAbst:F2}");
+        Console.WriteLine("----------------------------------");
     }
 
     string ITrackable.GetTrackingStatus()
