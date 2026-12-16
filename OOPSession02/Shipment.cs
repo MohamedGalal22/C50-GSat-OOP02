@@ -1,7 +1,7 @@
 ﻿
 namespace OOPSession02;
 
-public class Shipment
+public abstract class Shipment
 {
     private string trackingCode = default!;
     private string description = default!;
