@@ -31,6 +31,8 @@ public class InternationalShipment : Shipment
 
     override public decimal EstimatedCost => DeliveryFee + ((decimal)Weight * 5M) + CustomsFee;
 
+    public override decimal EstimatedCostAbst { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+
     public InternationalShipment(
         string destinationCountry,
         decimal customsFee,
@@ -57,4 +59,8 @@ public class InternationalShipment : Shipment
         Console.WriteLine("Customs Report for International Shipment");
     }
 
+    public override void PrintShipmentAbst()
+    {
+        throw new NotImplementedException();
+    }
 }

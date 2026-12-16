@@ -12,12 +12,10 @@ public class StandardShipment : Shipment
     {
     }
 
-    public override decimal EstimatedCost => base.EstimatedCost;
+    public override decimal EstimatedCostAbst { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
 
-    public override void PrintShipment()
+    public override void PrintShipmentAbst()
     {
-        base.PrintShipment();
-        Console.WriteLine($"Estimated Cost: {EstimatedCost:C}");
+        throw new NotImplementedException();
     }
-
 }

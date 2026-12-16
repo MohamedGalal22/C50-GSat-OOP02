@@ -16,6 +16,8 @@ public class ExpressShipment : Shipment
     }
     public override decimal EstimatedCost => DeliveryFee + ((decimal)Weight * 5m) + ExtraFee;
 
+    public override decimal EstimatedCostAbst { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+
     public ExpressShipment(
         string trackingCode,
         string description,
@@ -27,10 +29,8 @@ public class ExpressShipment : Shipment
         ExtraFee = extraFee;
     }
 
-    public override void PrintShipment()
+    public override void PrintShipmentAbst()
     {
-        base.PrintShipment();
-        Console.WriteLine($"Extra Fee: {ExtraFee:C}");
-        Console.WriteLine($"Estimated Cost: {EstimatedCost:C}");
+        throw new NotImplementedException();
     }
 }

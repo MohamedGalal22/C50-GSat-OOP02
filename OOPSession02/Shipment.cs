@@ -58,7 +58,7 @@ public abstract class Shipment
 
     public abstract decimal EstimatedCostAbst { get; set; }
 
-    public abstract void PrintShipment();
+    public abstract void PrintShipmentAbst();
 
     public Shipment(string trackingCode)
     {
